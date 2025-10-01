@@ -1,24 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar.jsx";
+import Sidebar from "./components/sidebar.jsx";
+import BarChart from "./charts/BarChart";
+import LineChart from "./charts/LineChart";
+import PieChart from "./charts/PieChart";
+import Profile from "./components/Profile";
+import DynamicLineChart from "./charts/line1Chart.jsx";
+import "./App.css";
+import LineChart1 from "./charts/line2Chart.jsx";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="app">
+        <Navbar />
+        <div className="layout">
+          <Sidebar />
+          <main className="content">
+            <Routes>
+              <Route path="/bar" element={<BarChart />} />
+              <Route path="/line" element={<LineChart />} />
+              <Route path="/line1" element={<DynamicLineChart />} />
+              <Route path="/line2" element={<LineChart1 />} />
+              <Route path="/pie" element={<PieChart />} />
+              <Route path="/profile" element={<Profile />} />
+            </Routes>
+          </main>
+        </div>
+      </div>
+    </Router>
   );
 }
 
